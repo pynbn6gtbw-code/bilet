@@ -124,6 +124,26 @@ casesBtn.addEventListener("click", () => {
   });
 });
 
+const dupsSlowBtn = document.querySelector("#dups-slow");
+
+function findDupsSlow(list) {
+  const dups = [];
+  let steps = 0;
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      steps = steps + 1;
+      if (list[i].seat === list[j].seat) {
+        dups.push(list[j].seat);
+      }
+    }
+  }
+  return { dups: dups, steps: steps };
+}
+
+dupsSlowBtn.addEventListener("click", () => {
+  showDups("Цикл в цикле", findDupsSlow(TICKETS));
+});
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
   const tr = document.createElement("tr");
