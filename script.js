@@ -243,6 +243,35 @@ dupsFastBtn.addEventListener("click", () => {
   showDups("Через Set", findDupsFast(TICKETS));
 });
 
+const benchBtn = document.querySelector("#bench");
+const benchOut = document.querySelector("#bench-out");
+
+function measure(search) {
+  let total = 0;
+  let worst = 0;
+
+  TICKETS.forEach((ticket) => {
+    const res = search(TICKETS, ticket.name);
+    total = total + res.steps;
+    if (res.steps > worst) {
+      worst = res.steps;
+    }
+  });
+
+  const average = Math.round(total / TICKETS.length);
+  return { average: average, worst: worst };
+}
+
+benchBtn.addEventListener("click", () => {
+  const lin = measure(linearSearch);
+  const bin = measure(binarySearch);
+
+  benchOut.textContent =
+    `Перебором: в среднем ${lin.average}, худший ${lin.worst} · ` +
+    `Пополам: ${bin.average} и ${bin.worst}`;
+  console.log("Перебором:", lin, "Пополам:", bin);
+});
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
   const tr = document.createElement("tr");
