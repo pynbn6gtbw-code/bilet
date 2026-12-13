@@ -114,6 +114,43 @@ function linearSearch(list, name) {
 
 SEARCHERS.linear = linearSearch;
 
+function linearSearch(list, name) {
+  let steps = 0;
+  for (let i = 0; i < list.length; i++) {
+    steps = steps + 1;
+    if (list[i].name === name) {
+      return { index: i, steps: steps };
+    }
+  }
+  return { index: -1, steps: steps };
+}
+
+SEARCHERS.linear = linearSearch;
+
+function binarySearch(list, name) {
+  let low = 0;
+  let high = list.length - 1;
+  let steps = 0;
+
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    steps = steps + 1;
+
+    if (list[mid].name === name) {
+      return { index: mid, steps: steps };
+    }
+    if (list[mid].name < name) {
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+
+  return { index: -1, steps: steps };
+}
+
+SEARCHERS.binary = binarySearch;
+
 const casesBtn = document.querySelector("#cases");
 
 casesBtn.addEventListener("click", () => {
