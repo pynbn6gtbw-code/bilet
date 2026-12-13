@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Билеттер — билеты на концерт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 1. Шапка -->
+  <header class="header">
+    <img class="logo" src="images/logo.svg" alt="" width="48" height="48">
+    <div class="brand-box">
+      <h1 class="brand">Билеттер</h1>
+      <p class="tagline">Билеты на концерт: найти зрителя быстрее</p>
+    </div>
+    <p class="stats" id="stats">Билетов: 0</p>
+  </header>
+
+  <main class="layout">
+    <!-- 2. Поиск: имя и три способа -->
+    <section class="panel" aria-labelledby="search-title">
+      <h2 class="panel-title" id="search-title">Поиск билета</h2>
+      <label class="field">Фамилия и инициал
+        <input id="query" type="text" value="Нурланов К."
+          autocomplete="off">
+      </label>
+      <div class="methods" id="methods">
+        <button class="btn" data-method="linear">Перебором</button>
+        <button class="btn" data-method="binary">Делением пополам</button>
+        <button class="btn" data-method="index">По индексу</button>
+      </div>
+      <p class="result" id="result">Результат появится здесь</p>
+
+      <form class="form" id="prefix-form">
+        <h3 class="sub-title">Начало фамилии</h3>
+        <label class="field">Первые буквы
+          <input id="prefix" type="text" value="нур" autocomplete="off">
+        </label>
+        <button class="btn-light" type="submit">Найти все</button>
+        <p class="out" id="prefix-out"></p>
+      </form>
+    </section>
+
+    <!-- 3. Сравнение: таблица шагов и повторы -->
+    <section class="board" aria-labelledby="log-title">
+      <h2 class="section-title" id="log-title">Сравнение</h2>
+      <div class="toolbar">
+        <button class="btn-light" id="cases">Лучший и худший</button>
+        <button class="btn-light" id="order">Проверить порядок</button>
+        <button class="btn-light" id="bench">Сравнить все</button>
+      </div>
+      <p class="out" id="order-out"></p>
+      <p class="out" id="bench-out"></p>
+      <div class="table-box">
+        <table class="log">
+          <thead>
+            <tr><th>Способ</th><th>Что искали</th><th>Нашли</th>
+              <th>Сравнений</th></tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">Места, проданные дважды</h2>
+      <div class="toolbar">
+        <button class="btn-light" id="dups-slow">Цикл в цикле</button>
+        <button class="btn-light" id="dups-fast">Через Set</button>
+      </div>
+      <p class="out" id="dups-out"></p>
+    </section>
+  </main>
+
+  <!-- 4. Подвал -->
+  <footer class="footer">
+    <p class="copy">Билеттер · учебный проект · урок 46</p>
+  </footer>
+
+  <!-- 5. Сообщение -->
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
