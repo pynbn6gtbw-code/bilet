@@ -151,6 +151,24 @@ function binarySearch(list, name) {
 
 SEARCHERS.binary = binarySearch;
 
+function buildIndex(list) {
+  const index = new Map();
+  list.forEach((ticket, i) => {
+    index.set(ticket.name, i);
+  });
+  return index;
+}
+
+const nameIndex = buildIndex(TICKETS);
+console.log("Индекс построен, фамилий:", nameIndex.size);
+
+SEARCHERS.index = (list, name) => {
+  if (!nameIndex.has(name)) {
+    return { index: -1, steps: 1 };
+  }
+  return { index: nameIndex.get(name), steps: 1 };
+};
+
 const casesBtn = document.querySelector("#cases");
 
 casesBtn.addEventListener("click", () => {
