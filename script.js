@@ -102,12 +102,14 @@ const METHOD_NAMES = {
 const SEARCHERS = {};
 
 function linearSearch(list, name) {
+  let steps = 0;
   for (let i = 0; i < list.length; i++) {
+    steps = steps + 1;
     if (list[i].name === name) {
-      return { index: i };
+      return { index: i, steps: steps };
     }
   }
-  return { index: -1 };
+  return { index: -1, steps: steps };
 }
 
 SEARCHERS.linear = linearSearch;
