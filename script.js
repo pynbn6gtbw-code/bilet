@@ -114,6 +114,16 @@ function linearSearch(list, name) {
 
 SEARCHERS.linear = linearSearch;
 
+const casesBtn = document.querySelector("#cases");
+
+casesBtn.addEventListener("click", () => {
+  const last = TICKETS[TICKETS.length - 1].name;
+  const names = [TICKETS[0].name, TICKETS[499].name, last, "Нет Такого"];
+  names.forEach((name) => {
+    showResult("linear", name, linearSearch(TICKETS, name));
+  });
+});
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
   const tr = document.createElement("tr");
