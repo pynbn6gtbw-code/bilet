@@ -1,15 +1,75 @@
-console.log('script.js подключен');
+console.log("script.js подключен");
 
 // ===== Данные: 1000 билетов по фамилии — готовы =====
-const SURNAMES = ['Абенов', 'Ахметов', 'Байжанов', 'Бейсенов', 'Бекенов',
-  'Валиев', 'Габдуллин', 'Галиев', 'Демеуов', 'Дюсенов', 'Ержанов',
-  'Есенов', 'Жакупов', 'Жумабаев', 'Жунусов', 'Ибраев', 'Исаев',
-  'Кайратов', 'Касымов', 'Куанышев', 'Лукпанов', 'Мамыров', 'Муканов',
-  'Нуржанов', 'Нурланов', 'Омаров', 'Оспанов', 'Рахимов', 'Сабитов',
-  'Сапаров', 'Сейтов', 'Смагулов', 'Сулейменов', 'Тажибаев', 'Темиров',
-  'Токтаров', 'Уалиев', 'Утепов', 'Хамитов', 'Шаяхметов'];
-const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К', 'Л',
-  'М', 'Н', 'О', 'П', 'Р', 'С', 'Т', 'У', 'Ф', 'Х', 'Ч', 'Ш', 'Э', 'Ю'];
+const SURNAMES = [
+  "Абенов",
+  "Ахметов",
+  "Байжанов",
+  "Бейсенов",
+  "Бекенов",
+  "Валиев",
+  "Габдуллин",
+  "Галиев",
+  "Демеуов",
+  "Дюсенов",
+  "Ержанов",
+  "Есенов",
+  "Жакупов",
+  "Жумабаев",
+  "Жунусов",
+  "Ибраев",
+  "Исаев",
+  "Кайратов",
+  "Касымов",
+  "Куанышев",
+  "Лукпанов",
+  "Мамыров",
+  "Муканов",
+  "Нуржанов",
+  "Нурланов",
+  "Омаров",
+  "Оспанов",
+  "Рахимов",
+  "Сабитов",
+  "Сапаров",
+  "Сейтов",
+  "Смагулов",
+  "Сулейменов",
+  "Тажибаев",
+  "Темиров",
+  "Токтаров",
+  "Уалиев",
+  "Утепов",
+  "Хамитов",
+  "Шаяхметов",
+];
+const LETTERS = [
+  "А",
+  "Б",
+  "В",
+  "Г",
+  "Д",
+  "Е",
+  "Ж",
+  "З",
+  "И",
+  "К",
+  "Л",
+  "М",
+  "Н",
+  "О",
+  "П",
+  "Р",
+  "С",
+  "Т",
+  "У",
+  "Ф",
+  "Х",
+  "Ч",
+  "Ш",
+  "Э",
+  "Ю",
+];
 const TICKETS = [];
 SURNAMES.forEach((surname) => {
   LETTERS.forEach((letter) => {
@@ -25,27 +85,38 @@ TICKETS[700].seat = TICKETS[699].seat;
 TICKETS[901].seat = TICKETS[45].seat;
 
 // ===== Элементы =====
-const statsEl = document.querySelector('#stats');
-const methods = document.querySelector('#methods');
-const queryInput = document.querySelector('#query');
-const resultEl = document.querySelector('#result');
-const logBody = document.querySelector('#log');
-const dupsOut = document.querySelector('#dups-out');
-const toast = document.querySelector('#toast');
+const statsEl = document.querySelector("#stats");
+const methods = document.querySelector("#methods");
+const queryInput = document.querySelector("#query");
+const resultEl = document.querySelector("#result");
+const logBody = document.querySelector("#log");
+const dupsOut = document.querySelector("#dups-out");
+const toast = document.querySelector("#toast");
 
 // ===== Способы поиска: заполним по шагам =====
 const METHOD_NAMES = {
-  linear: 'Перебором',
-  binary: 'Делением пополам',
-  index: 'По индексу',
+  linear: "Перебором",
+  binary: "Делением пополам",
+  index: "По индексу",
 };
 const SEARCHERS = {};
 
+function linearSearch(list, name) {
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].name === name) {
+      return { index: i };
+    }
+  }
+  return { index: -1 };
+}
+
+SEARCHERS.linear = linearSearch;
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
-  const tr = document.createElement('tr');
+  const tr = document.createElement("tr");
   cells.forEach((text) => {
-    const td = document.createElement('td');
+    const td = document.createElement("td");
     td.textContent = text;
     tr.append(td);
   });
@@ -53,38 +124,36 @@ function addRow(cells) {
 }
 
 function showResult(method, query, res) {
-  const steps = res.steps === undefined ? '?' : res.steps;
+  const steps = res.steps === undefined ? "?" : res.steps;
   const found = res.index !== -1;
   const ticket = TICKETS[res.index];
   resultEl.textContent = found
     ? `${ticket.name}: ${ticket.seat} · сравнений: ${steps}`
     : `«${query}» не найден · сравнений: ${steps}`;
-  addRow([METHOD_NAMES[method], query, found ? 'да' : 'нет', steps]);
-  console.log(`${METHOD_NAMES[method]}: «${query}» → ${res.index},`,
-    `сравнений: ${steps}`);
+  addRow([METHOD_NAMES[method], query, found ? "да" : "нет", steps]);
+  console.log(`${METHOD_NAMES[method]}: «${query}» → ${res.index},`, `сравнений: ${steps}`);
 }
 
 function showDups(label, res) {
-  dupsOut.textContent = `${label}: повторов ${res.dups.length}` +
-    ` · сравнений: ${res.steps}`;
-  console.log(label, res.dups.join(' | '), res.steps);
+  dupsOut.textContent = `${label}: повторов ${res.dups.length}` + ` · сравнений: ${res.steps}`;
+  console.log(label, res.dups.join(" | "), res.steps);
 }
 
 let toastTimer = 0;
 
 function showToast(text) {
   toast.textContent = text;
-  toast.classList.add('is-visible');
-  console.log('Сообщение:', text);
+  toast.classList.add("is-visible");
+  console.log("Сообщение:", text);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
-    toast.classList.remove('is-visible');
+    toast.classList.remove("is-visible");
   }, 2500);
 }
 
 // ===== Кнопки поиска: способ — в data-method =====
-methods.addEventListener('click', (event) => {
-  const btn = event.target.closest('[data-method]');
+methods.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-method]");
   if (btn === null) {
     return;
   }
