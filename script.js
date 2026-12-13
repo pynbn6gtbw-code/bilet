@@ -220,6 +220,29 @@ orderBtn.addEventListener("click", () => {
   console.log("Копия наоборот:", back.ok, back.steps);
 });
 
+const dupsFastBtn = document.querySelector("#dups-fast");
+
+function findDupsFast(list) {
+  const seen = new Set();
+  const dups = [];
+  let steps = 0;
+
+  list.forEach((ticket) => {
+    steps = steps + 1;
+    if (seen.has(ticket.seat)) {
+      dups.push(ticket.seat);
+    } else {
+      seen.add(ticket.seat);
+    }
+  });
+
+  return { dups: dups, steps: steps };
+}
+
+dupsFastBtn.addEventListener("click", () => {
+  showDups("Через Set", findDupsFast(TICKETS));
+});
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
   const tr = document.createElement("tr");
