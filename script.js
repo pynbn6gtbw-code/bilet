@@ -144,6 +144,27 @@ dupsSlowBtn.addEventListener("click", () => {
   showDups("Цикл в цикле", findDupsSlow(TICKETS));
 });
 
+const orderBtn = document.querySelector("#order");
+const orderOut = document.querySelector("#order-out");
+
+function isSorted(list) {
+  let steps = 0;
+  for (let i = 1; i < list.length; i++) {
+    steps = steps + 1;
+    if (list[i - 1].name > list[i].name) {
+      return { ok: false, steps: steps };
+    }
+  }
+  return { ok: true, steps: steps };
+}
+
+orderBtn.addEventListener("click", () => {
+  const res = isSorted(TICKETS);
+  const back = isSorted([...TICKETS].reverse());
+  orderOut.textContent = `По алфавиту: ${res.ok ? "да" : "нет"} · сравнений: ${res.steps}`;
+  console.log("Копия наоборот:", back.ok, back.steps);
+});
+
 // ===== Вывод: результат, строка таблицы, повторы — готово =====
 function addRow(cells) {
   const tr = document.createElement("tr");
